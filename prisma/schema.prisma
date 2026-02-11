@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Research {
+  id     String @id @default(cuid())
+  topic  String
+  status String
+
+  triggerRunId String?
+
+  summary          String?
+  keyFindings      String[]
+  sources          Json?
+  reportUrl        String?
+  fullReport       String?  @db.Text
+  searchQuery      String?
+  articlesAnalyzed Int?
+  tokensUsed       Int?
+
+  error       String?
+  createdAt   DateTime  @default(now())
+  startedAt   DateTime?
+  completedAt DateTime?
+}
+
+model ScheduledResearch {
+  id        String    @id @default(cuid())
+  topic     String
+  schedule  String
+  isActive  Boolean   @default(true)
+  lastRun   DateTime?
+  nextRun   DateTime?
+  runCount  Int       @default(0)
+  createdAt DateTime  @default(now())
+}
